@@ -78,29 +78,30 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Requirement | Phase | Status |
 | --- | --- | --- |
-| CONF-01 | Phase 1 | Pending |
-| CONF-02 | Phase 1 | Pending |
-| GAME-01 | Phase 1 | Pending |
-| GAME-02 | Phase 1 | Pending |
-| GAME-03 | Phase 1 | Pending |
-| GAME-04 | Phase 1 | Pending |
-| GAME-05 | Phase 1 | Pending |
-| GAME-06 | Phase 1 | Pending |
-| HSCR-01 | Phase 1 | Pending |
-| HSCR-02 | Phase 1 | Pending |
-| HSCR-03 | Phase 1 | Pending |
-| HSCR-04 | Phase 1 | Pending |
-| UI-01 | Phase 1 | Pending |
-| UI-02 | Phase 1 | Pending |
-| UI-03 | Phase 1 | Pending |
-| UI-04 | Phase 1 | Pending |
-| STACK-01 | Phase 1 | Pending |
-| STACK-02 | Phase 1 | Pending |
-| STACK-03 | Phase 1 | Pending |
+| CONF-01 | Phase 1 | ✓ Complete |
+| CONF-02 | Phase 1 | ✓ Complete |
+| GAME-01 | Phase 1 | ✓ Complete |
+| GAME-02 | Phase 1 | ✓ Complete |
+| GAME-03 | Phase 1 | ✓ Complete |
+| GAME-04 | Phase 1 | ✓ Complete |
+| GAME-05 | Phase 1 | ✓ Complete |
+| GAME-06 | Phase 1 | ✓ Complete |
+| HSCR-01 | Phase 1 | ✓ Complete |
+| HSCR-02 | Phase 1 | ✓ Complete |
+| HSCR-03 | Phase 1 | ✓ Complete |
+| HSCR-04 | Phase 1 | ✓ Complete |
+| UI-01 | Phase 1 | ✓ Complete |
+| UI-02 | Phase 1 | ✓ Complete |
+| UI-03 | Phase 1 | ✓ Complete |
+| UI-04 | Phase 1 | ✓ Complete |
+| STACK-01 | Phase 1 | ✓ Complete |
+| STACK-02 | Phase 1 | ✓ Complete |
+| STACK-03 | Phase 1 | ✓ Complete |
 
 **Coverage:**
 - v1 requirements: 19 total
 - Mapped to phases: 19
+- Complete: 19
 - Unmapped: 0 ✓
 
 ---
