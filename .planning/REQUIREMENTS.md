@@ -1,0 +1,108 @@
+# Requirements: Hanoi
+
+**Defined:** 2026-06-17
+**Core Value:** Spieler:innen können das klassische Türme-von-Hanoi-Puzzle mit beliebiger Scheiben- und Stapelanzahl spielen und ihre Bestleistungen in einer Highscore-Liste festhalten.
+
+## v1 Requirements
+
+### Konfiguration
+
+- [ ] **CONF-01**: Spieler:in kann Anzahl der Scheiben vor Spielstart konfigurieren (Default: 4, Bereich 2-10)
+- [ ] **CONF-02**: Spieler:in kann Anzahl der Ablegestapel vor Spielstart konfigurieren (Default: 3, Minimum 3, Maximum 8)
+
+### Spielmechanik
+
+- [ ] **GAME-01**: Spiel zeigt N Stapel (pegs) und M Scheiben (discs) gemäß Konfiguration
+- [ ] **GAME-02**: Größere Scheibe darf nicht auf kleinerer Scheibe liegen (Regel wird durchgesetzt)
+- [ ] **GAME-03**: Nur oberste Scheibe eines Stapels darf verschoben werden
+- [ ] **GAME-04**: Spiel zählt Züge mit und zeigt aktuellen Zähler
+- [ ] **GAME-05**: Spiel erkennt Gewinnzustand (alle Scheiben auf dem letzten Stapel) und zeigt Gewinn-Dialog
+- [ ] **GAME-06**: Spieler:in kann jederzeit zurücksetzen oder ein neues Spiel starten
+
+### Highscore
+
+- [ ] **HSCR-01**: Spieler:in gibt zu Spielbeginn einen Namen ein (Pflichtfeld, wird gespeichert)
+- [ ] **HSCR-02**: Bei Gewinn wird Score (Anzahl Züge) zur Highscore-Liste hinzugefügt
+- [ ] **HSCR-03**: Highscores werden in localStorage persistiert und in sortierter Liste (beste zuerst) angezeigt
+- [ ] **HSCR-04**: Highscore-Liste zeigt Top 10 und ist jederzeit einsehbar
+
+### Benutzeroberfläche
+
+- [ ] **UI-01**: Layout unterstützt Light Mode und Dark Mode mit Umschalter (Toggle)
+- [ ] **UI-02**: Layout nutzt Farbverläufe (gradients) und abgerundete Ecken (rounded corners) für moderne Optik
+- [ ] **UI-03**: Layout ist responsiv für Desktop und Mobile
+- [ ] **UI-04**: Spielstand (Scheiben, Stapel) ist visuell klar erkennbar; aktive Scheibe wird hervorgehoben
+
+### Technik
+
+- [ ] **STACK-01**: Implementierung in React + TypeScript
+- [ ] **STACK-02**: Styling mit Tailwind CSS
+- [ ] **STACK-03**: Build- und Dev-Tooling über Vite
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Erweiterte Spielmodi
+
+- **MODE-01**: Timer / Bestzeit-Modus
+- **MODE-02**: Animierte Auto-Lösung (Step-by-Step)
+- **MODE-03**: Mehrere Ziel-Stapel (z.B. alle Scheiben gleichmäßig verteilen)
+- **MODE-04**: Schwierigkeitsgrade mit Sonderregeln
+
+### Soziales / Konto
+
+- **SOCL-01**: Online-Leaderboard
+- **SOCL-02**: Account-System mit Profil
+- **SOCL-03**: Spielstände teilen
+
+### Komfort
+
+- **CMPT-01**: Sound-Effekte und Musik
+- **CMPT-02**: Tastatur-Steuerung
+- **CMPT-03**: Undo-Funktion für letzten Zug
+- **CMPT-04**: Verschiedene Farbpaletten / Themes
+
+## Out of Scope
+
+| Feature | Reason |
+| --- | --- |
+| Multiplayer / Online-Match | Nicht angefragt, hohe Komplexität |
+| Account-System / Login | localStorage genügt für v1 |
+| Mobile-App (iOS/Android) | Web-only in v1 |
+| 3D-Grafik | Klassische 2D-Darstellung passt zur Aufgabe |
+| Eigener Backend-Server | Kein Bedarf für v1 |
+| Internationalisierung | Deutsche Oberfläche ausreichend für v1 |
+
+## Traceability
+
+| Requirement | Phase | Status |
+| --- | --- | --- |
+| CONF-01 | Phase 1 | Pending |
+| CONF-02 | Phase 1 | Pending |
+| GAME-01 | Phase 1 | Pending |
+| GAME-02 | Phase 1 | Pending |
+| GAME-03 | Phase 1 | Pending |
+| GAME-04 | Phase 1 | Pending |
+| GAME-05 | Phase 1 | Pending |
+| GAME-06 | Phase 1 | Pending |
+| HSCR-01 | Phase 1 | Pending |
+| HSCR-02 | Phase 1 | Pending |
+| HSCR-03 | Phase 1 | Pending |
+| HSCR-04 | Phase 1 | Pending |
+| UI-01 | Phase 1 | Pending |
+| UI-02 | Phase 1 | Pending |
+| UI-03 | Phase 1 | Pending |
+| UI-04 | Phase 1 | Pending |
+| STACK-01 | Phase 1 | Pending |
+| STACK-02 | Phase 1 | Pending |
+| STACK-03 | Phase 1 | Pending |
+
+**Coverage:**
+- v1 requirements: 19 total
+- Mapped to phases: 19
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2026-06-17*
+*Last updated: 2026-06-17 after initial definition*
