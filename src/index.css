@@ -37,6 +37,45 @@
   --shadow-pop: 0 20px 50px -12px rgba(129, 140, 248, 0.5);
 }
 
+/* Browser-Form-Controls (Inputs, Spinner, Scrollbars) dem Theme anpassen.
+   `color-scheme: light` in :root, `dark` in :root.dark sorgt dafür, dass
+   UA-Defaults automatisch zum Theme passen (helle Schrift auf dunklem
+   Hintergrund für Number-Input-Spinner etc.). */
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+/* Erzwingen, dass alle Eingabefelder die Theme-Textfarbe verwenden — manche
+   Browser ignorieren sonst die inherited color für <input>. */
+input,
+textarea,
+select,
+button {
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--color-fg-base);
+}
+
+/* Native Number-Input-Spinner (↑↓) entfernen — wir haben eigene +/−-Buttons.
+   `[appearance:textfield]` an einem <input> greift in Firefox;
+   die WebKit-Selektoren unten greifen in Chrome/Safari/Edge. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
 html,
 body,
 #root {

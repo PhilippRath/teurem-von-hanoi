@@ -56,7 +56,8 @@ export function ConfigPanel({
             maxLength={24}
             placeholder="Dein Name"
             className="w-full rounded-xl border border-[var(--color-border)]
-                       bg-[var(--color-bg-base)] px-3 py-2
+                       bg-[var(--color-bg-base)] text-[var(--color-fg-base)]
+                       px-3 py-2
                        focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]
                        placeholder:text-[var(--color-fg-muted)]"
             autoComplete="off"
@@ -82,7 +83,8 @@ export function ConfigPanel({
                   })
                 }
                 className="h-9 w-9 rounded-xl border border-[var(--color-border)]
-                           bg-[var(--color-bg-base)] hover:bg-[var(--color-bg-muted)]
+                           bg-[var(--color-bg-base)] text-[var(--color-fg-base)]
+                           hover:bg-[var(--color-bg-muted)]
                            font-bold text-lg"
               >
                 −
@@ -104,7 +106,8 @@ export function ConfigPanel({
                   })
                 }
                 className="w-full text-center rounded-xl border border-[var(--color-border)]
-                           bg-[var(--color-bg-base)] px-2 py-2
+                           bg-[var(--color-bg-base)] text-[var(--color-fg-base)]
+                           px-2 py-2 [appearance:textfield]
                            focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
               />
               <button
@@ -117,7 +120,8 @@ export function ConfigPanel({
                   })
                 }
                 className="h-9 w-9 rounded-xl border border-[var(--color-border)]
-                           bg-[var(--color-bg-base)] hover:bg-[var(--color-bg-muted)]
+                           bg-[var(--color-bg-base)] text-[var(--color-fg-base)]
+                           hover:bg-[var(--color-bg-muted)]
                            font-bold text-lg"
               >
                 +
@@ -146,7 +150,8 @@ export function ConfigPanel({
                   })
                 }
                 className="h-9 w-9 rounded-xl border border-[var(--color-border)]
-                           bg-[var(--color-bg-base)] hover:bg-[var(--color-bg-muted)]
+                           bg-[var(--color-bg-base)] text-[var(--color-fg-base)]
+                           hover:bg-[var(--color-bg-muted)]
                            font-bold text-lg"
               >
                 −
@@ -168,7 +173,8 @@ export function ConfigPanel({
                   })
                 }
                 className="w-full text-center rounded-xl border border-[var(--color-border)]
-                           bg-[var(--color-bg-base)] px-2 py-2
+                           bg-[var(--color-bg-base)] text-[var(--color-fg-base)]
+                           px-2 py-2 [appearance:textfield]
                            focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
               />
               <button
@@ -181,7 +187,8 @@ export function ConfigPanel({
                   })
                 }
                 className="h-9 w-9 rounded-xl border border-[var(--color-border)]
-                           bg-[var(--color-bg-base)] hover:bg-[var(--color-bg-muted)]
+                           bg-[var(--color-bg-base)] text-[var(--color-fg-base)]
+                           hover:bg-[var(--color-bg-muted)]
                            font-bold text-lg"
               >
                 +
@@ -214,7 +221,8 @@ export function ConfigPanel({
           onClick={onResetCurrent}
           className="inline-flex items-center justify-center
                      px-4 py-2.5 rounded-2xl font-semibold
-                     bg-[var(--color-bg-base)] border border-[var(--color-border)]
+                     bg-[var(--color-bg-base)] text-[var(--color-fg-base)]
+                     border border-[var(--color-border)]
                      hover:bg-[var(--color-bg-muted)]
                      focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
         >

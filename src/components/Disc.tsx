@@ -60,7 +60,7 @@ export const Disc = memo(function Disc({
         "rounded-full",
         "h-6 sm:h-7",
         `bg-gradient-to-b ${gradient}`,
-        "text-white text-[10px] sm:text-xs font-semibold",
+        "text-white text-[10px] sm:text-xs font-bold",
         "flex items-center justify-center",
         "select-none",
         "transition-all duration-200",
@@ -72,7 +72,17 @@ export const Disc = memo(function Disc({
       style={{ width: `${widthPct}%` }}
       aria-label={`Scheibe ${size}`}
     >
-      <span className="drop-shadow-sm opacity-90">{size}</span>
+      <span
+        className="opacity-100"
+        style={{
+          // Starker dunkler Text-Shadow sorgt für gute Lesbarkeit der weißen
+          // Zahl auf jedem Farbverlauf (WCAG AA in beiden Modi).
+          textShadow:
+            "0 1px 2px rgba(0, 0, 0, 0.75), 0 0 1px rgba(0, 0, 0, 0.5)",
+        }}
+      >
+        {size}
+      </span>
     </div>
   );
 });
