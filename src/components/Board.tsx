@@ -1,4 +1,4 @@
-import type { BoardState, PegId } from "../types";
+import type { BoardState, DiscStyle, PegId } from "../types";
 import { Peg } from "./Peg";
 import { optimalMoveCount } from "../types";
 
@@ -9,6 +9,7 @@ type BoardProps = {
   onSelectPeg: (pegId: PegId) => void;
   canMoveFrom: (pegId: PegId) => boolean;
   canMoveTo: (pegId: PegId) => boolean;
+  discStyle?: DiscStyle;
 };
 
 export function Board({
@@ -18,6 +19,7 @@ export function Board({
   onSelectPeg,
   canMoveFrom,
   canMoveTo,
+  discStyle = "flat",
 }: BoardProps) {
   const optimal = optimalMoveCount(board.discCount);
 
@@ -66,6 +68,7 @@ export function Board({
                 onClick={onSelectPeg}
                 index={idx}
                 totalPegs={board.pegCount}
+                discStyle={discStyle}
               />
             );
           })}

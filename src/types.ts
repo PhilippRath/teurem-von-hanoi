@@ -32,12 +32,16 @@ export type GameConfig = {
   discCount: number;
   pegCount: number;
   playerName: string;
+  discStyle: DiscStyle;
 };
+
+export type DiscStyle = "flat" | "real";
 
 export const DEFAULT_CONFIG: GameConfig = {
   discCount: 4,
   pegCount: 3,
   playerName: "",
+  discStyle: "flat",
 };
 
 export const MIN_DISCS = 2;

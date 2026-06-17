@@ -201,6 +201,45 @@ export function ConfigPanel({
         </div>
       </div>
 
+      {/* Disc-Stil: flach (Standard) vs. echte 3D-Holzscheiben */}
+      <div className="mt-4">
+        <span className="block text-xs uppercase tracking-wider text-[var(--color-fg-muted)] mb-1.5">
+          Disc-Stil
+        </span>
+        <div
+          className="grid grid-cols-2 gap-1 p-1 rounded-2xl
+                     bg-[var(--color-bg-base)] border border-[var(--color-border)]"
+          role="radiogroup"
+          aria-label="Disc-Stil"
+        >
+          {(
+            [
+              { value: "flat" as const, label: "Flach" },
+              { value: "real" as const, label: "Echt (3D)" },
+            ]
+          ).map((opt) => {
+            const selected = config.discStyle === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() => onChange({ ...config, discStyle: opt.value })}
+                className={[
+                  "px-3 py-2 rounded-xl text-sm font-semibold transition-colors",
+                  selected
+                    ? "bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white shadow-[var(--shadow-soft)]"
+                    : "text-[var(--color-fg-muted)] hover:text-[var(--color-fg-base)]",
+                ].join(" ")}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="mt-5 flex flex-wrap gap-2">
         <button
           type="button"

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AdminPanel } from "./components/AdminPanel";
 import { Board } from "./components/Board";
 import { ConfigPanel } from "./components/ConfigPanel";
+import { GameInfo } from "./components/GameInfo";
 import { HighscoreList } from "./components/HighscoreList";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { WinDialog } from "./components/WinDialog";
@@ -47,6 +49,8 @@ export function App() {
   const [config, setConfig] = useState<GameConfig>(initialConfig);
   const [win, setWin] = useState<WinInfo | null>(null);
   const [highscoreRefresh, setHighscoreRefresh] = useState(0);
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [infoOpen, setInfoOpen] = useState(false);
   const lastSavedConfigRef = useRef<string>(JSON.stringify(initialConfig));
 
   const game = useHanoiGame(config);
@@ -144,7 +148,23 @@ export function App() {
               </p>
             </div>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setInfoOpen(true)}
+              aria-label="Spielinfo öffnen"
+              title="Über das Spiel"
+              className="relative inline-flex h-10 w-10 items-center justify-center
+                         rounded-2xl border border-[var(--color-border)]
+                         bg-gradient-to-br from-[var(--color-bg-elevated)] to-[var(--color-bg-muted)]
+                         hover:brightness-110
+                         shadow-[var(--shadow-soft)]
+                         focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+            >
+              <span className="text-lg" aria-hidden>ℹ️</span>
+            </button>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -164,6 +184,7 @@ export function App() {
               discCount={config.discCount}
               pegCount={config.pegCount}
               refreshKey={highscoreRefresh}
+              onOpenAdmin={() => setAdminOpen(true)}
             />
           </div>
 
@@ -176,6 +197,7 @@ export function App() {
               onSelectPeg={game.selectPeg}
               canMoveFrom={game.canMoveFrom}
               canMoveTo={game.canMoveTo}
+              discStyle={config.discStyle}
             />
             <p className="mt-3 text-xs text-center text-[var(--color-fg-muted)]">
               Tipp: Klicke zuerst auf den Stapel mit der obersten Scheibe, die
@@ -203,6 +225,16 @@ export function App() {
           onClose={() => setWin((w) => (w ? { ...w, open: false } : w))}
         />
       )}
+
+      {/* Admin-Bereich (PIN-geschützt) */}
+      <AdminPanel
+        open={adminOpen}
+        onClose={() => setAdminOpen(false)}
+        onDataChanged={() => setHighscoreRefresh((n) => n + 1)}
+      />
+
+      {/* Spielinfo */}
+      <GameInfo open={infoOpen} onClose={() => setInfoOpen(false)} />
     </div>
   );
 }

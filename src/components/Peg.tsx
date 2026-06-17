@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { DiscId, Peg as PegData, PegId } from "../types";
+import type { DiscId, DiscStyle, Peg as PegData, PegId } from "../types";
 import { Disc } from "./Disc";
 
 type PegProps = {
@@ -12,6 +12,7 @@ type PegProps = {
   onClick: (pegId: PegId) => void;
   index: number;
   totalPegs: number;
+  discStyle?: DiscStyle;
 };
 
 export function Peg({
@@ -24,6 +25,7 @@ export function Peg({
   onClick,
   index,
   totalPegs,
+  discStyle = "flat",
 }: PegProps) {
   // Höhe skaliert mit Scheibenanzahl; Minimum für leere/kaum bestückte Stapel.
   const stackHeight = Math.max(peg.length, 1);
@@ -100,6 +102,7 @@ export function Peg({
                   key={discId}
                   size={discId}
                   maxDisc={maxDisc}
+                  style={discStyle}
                   isSelected={isSelected && isTop}
                   isMovable={isTop && hasMovableTop && !isSelected}
                 />

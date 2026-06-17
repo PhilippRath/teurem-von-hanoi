@@ -39,6 +39,27 @@
 - [ ] **STACK-02**: Styling mit Tailwind CSS
 - [ ] **STACK-03**: Build- und Dev-Tooling über Vite
 
+### Admin-Bereich (PIN-geschützt)
+
+- [ ] **ADMN-01**: Admin-Bereich ist durch einen PIN geschützt (Standard: 1234)
+- [ ] **ADMN-02**: Admin kann Highscore-Einträge aller Konfigurationen anzeigen
+- [ ] **ADMN-03**: Admin kann Einträge bearbeiten (Name, Züge, Scheiben, Stapel)
+- [ ] **ADMN-04**: Admin kann Einträge löschen
+- [ ] **ADMN-05**: Admin kann neue Einträge manuell hinzufügen
+- [ ] **ADMN-06**: Admin kann den PIN ändern und auf Standard zurücksetzen
+- [ ] **ADMN-07**: Admin kann alle Highscores oder alle App-Daten zurücksetzen
+- [ ] **ADMN-08**: Falsche PIN-Eingaben werden nach 3 Versuchen für 30s gesperrt
+
+### Disc-Stile
+
+- [ ] **STYL-01**: Spieler:in kann zwischen "Flach" und "Echt (3D)" umschalten
+- [ ] **STYL-02**: Echt-Modus nutzt Holzmaserung, 3D-Schatten und leichte Perspektive
+
+### Spielinfo
+
+- [ ] **INFO-01**: Eigener Info-Bereich (Modal) mit Regeln, Geschichte, Mathematik, Tipps
+- [ ] **INFO-02**: Info-Bereich ist vom Header aus erreichbar
+
 ## v2 Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
@@ -97,11 +118,23 @@ Deferred to future release. Tracked but not in current roadmap.
 | STACK-01 | Phase 1 | ✓ Complete |
 | STACK-02 | Phase 1 | ✓ Complete |
 | STACK-03 | Phase 1 | ✓ Complete |
+| ADMN-01 | Phase 2 | ✓ Complete |
+| ADMN-02 | Phase 2 | ✓ Complete |
+| ADMN-03 | Phase 2 | ✓ Complete |
+| ADMN-04 | Phase 2 | ✓ Complete |
+| ADMN-05 | Phase 2 | ✓ Complete |
+| ADMN-06 | Phase 2 | ✓ Complete |
+| ADMN-07 | Phase 2 | ✓ Complete |
+| ADMN-08 | Phase 2 | ✓ Complete |
+| STYL-01 | Phase 2 | ✓ Complete |
+| STYL-02 | Phase 2 | ✓ Complete |
+| INFO-01 | Phase 2 | ✓ Complete |
+| INFO-02 | Phase 2 | ✓ Complete |
 
 **Coverage:**
-- v1 requirements: 19 total
-- Mapped to phases: 19
-- Complete: 19
+- v1 requirements: 31 total
+- Mapped to phases: 31
+- Complete: 31
 - Unmapped: 0 ✓
 
 ---

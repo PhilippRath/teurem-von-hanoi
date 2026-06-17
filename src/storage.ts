@@ -63,6 +63,81 @@ export function clearHighscores(discCount: number, pegCount: number): void {
   }
 }
 
+/** Lädt ALLE Highscores über alle Scheiben-/Stapel-Kombinationen hinweg. */
+export function loadAllHighscores(): HighscoreEntry[] {
+  try {
+    const all: HighscoreEntry[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || !key.startsWith(`${HS_PREFIX}.`)) continue;
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) all.push(...parsed);
+    }
+    return all;
+  } catch {
+    return [];
+  }
+}
+
+/** Aktualisiert einen vorhandenen Highscore-Eintrag. */
+export function updateHighscore(
+  oldEntry: HighscoreEntry,
+  newEntry: HighscoreEntry,
+): HighscoreEntry[] {
+  // Wenn sich disc/peg geändert haben, lösche aus altem Bucket und füge in neuem ein.
+  if (oldEntry.discCount !== newEntry.discCount || oldEntry.pegCount !== newEntry.pegCount) {
+    deleteHighscore(oldEntry);
+    return saveHighscore(newEntry);
+  }
+  const list = loadHighscores(oldEntry.discCount, oldEntry.pegCount);
+  const idx = list.findIndex((e) => e.id === oldEntry.id);
+  if (idx === -1) {
+    return saveHighscore(newEntry);
+  }
+  list[idx] = newEntry;
+  list.sort((a, b) => a.moves - b.moves);
+  const trimmed = list.slice(0, MAX_ENTRIES);
+  try {
+    localStorage.setItem(
+      keyFor(newEntry.discCount, newEntry.pegCount),
+      JSON.stringify(trimmed),
+    );
+  } catch {
+    /* noop */
+  }
+  return trimmed;
+}
+
+/** Löscht einen einzelnen Highscore-Eintrag. */
+export function deleteHighscore(entry: HighscoreEntry): void {
+  const list = loadHighscores(entry.discCount, entry.pegCount);
+  const filtered = list.filter((e) => e.id !== entry.id);
+  try {
+    localStorage.setItem(
+      keyFor(entry.discCount, entry.pegCount),
+      JSON.stringify(filtered),
+    );
+  } catch {
+    /* noop */
+  }
+}
+
+/** Löscht ALLE Highscore-Einträge (alle Kombinationen). */
+export function clearAllHighscores(): void {
+  try {
+    const toRemove: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith(`${HS_PREFIX}.`)) toRemove.push(key);
+    }
+    for (const key of toRemove) localStorage.removeItem(key);
+  } catch {
+    /* noop */
+  }
+}
+
 export function loadLastPlayerName(): string {
   try {
     return localStorage.getItem(NAME_KEY) ?? "";
@@ -111,6 +186,49 @@ export function loadTheme(): Theme | null {
 export function saveTheme(theme: Theme): void {
   try {
     localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    /* noop */
+  }
+}
+
+// ===== Admin-PIN =====
+const ADMIN_PIN_KEY = "hanoi.adminPin";
+export const DEFAULT_ADMIN_PIN = "1234";
+
+export function loadAdminPin(): string {
+  try {
+    return localStorage.getItem(ADMIN_PIN_KEY) ?? DEFAULT_ADMIN_PIN;
+  } catch {
+    return DEFAULT_ADMIN_PIN;
+  }
+}
+
+export function saveAdminPin(pin: string): void {
+  try {
+    if (pin) localStorage.setItem(ADMIN_PIN_KEY, pin);
+  } catch {
+    /* noop */
+  }
+}
+
+export function resetAdminPin(): void {
+  try {
+    localStorage.removeItem(ADMIN_PIN_KEY);
+  } catch {
+    /* noop */
+  }
+}
+
+// ===== Volle Datenrücksetzung =====
+/** Entfernt alle hanoi.*-Schlüssel aus dem localStorage. */
+export function clearAllAppData(): void {
+  try {
+    const toRemove: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith("hanoi.")) toRemove.push(key);
+    }
+    for (const key of toRemove) localStorage.removeItem(key);
   } catch {
     /* noop */
   }

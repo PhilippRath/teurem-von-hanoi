@@ -7,6 +7,9 @@ Scheiben- und Stapelanzahl, lokaler Highscore-Liste und Dark/Light-Mode.
 
 - 🎚️ **Dynamische Konfiguration** – Scheiben (2–10) und Stapel (3–8) frei wählbar
 - 🏆 **Highscore-Liste** – pro Scheiben-/Stapel-Kombination, Top 10, persistiert in `localStorage`
+- 🔐 **PIN-geschützter Admin-Bereich** – Highscores bearbeiten, hinzufügen, löschen; PIN ändern; App-Daten zurücksetzen (Standard-PIN: `1234`)
+- 🪵 **Echte 3D-Holzscheiben** – optionaler Disc-Stil mit Holzmaserung, Tiefe und Perspektive (zuschaltbar in den Einstellungen)
+- ℹ️ **Spielinfo-Bereich** – Regeln, Geschichte, Mathematik, Tipps
 - 🎨 **Modernes UI** – Farbverläufe, abgerundete Ecken, sanfte Übergänge
 - 🌗 **Dark & Light Mode** – automatische Erkennung des System-Themes + manueller Toggle
 - 📱 **Responsive** – funktioniert auf Desktop, Tablet und Smartphone
@@ -47,6 +50,27 @@ Anschließend <http://localhost:5173> öffnen.
 - **Stapel auswählen** → klicke zuerst auf den Quell-Stapel, dann auf das Ziel.
 - **Auswahl aufheben** → klicke erneut auf den bereits ausgewählten Stapel.
 - **Theme wechseln** → Klick auf den Mond/Sonne-Button oben rechts.
+- **Spielinfo** → Klick auf den ℹ️-Button oben rechts.
+- **Admin-Bereich** → unter der Bestenliste auf "🔐 Admin-Bereich" klicken.
+- **Disc-Stil wechseln** → in den Einstellungen zwischen "Flach" und "Echt (3D)" wählen.
+
+## Admin-Bereich
+
+Der PIN-geschützte Admin-Bereich erlaubt die vollständige Verwaltung der
+Highscores und weiterer App-Daten.
+
+- **Standard-PIN**: `1234` (im Admin unter "PIN" änderbar)
+- **Sperre**: nach 3 Fehlversuchen 30 Sekunden gesperrt
+- **Tabs**:
+  - **Highscores** – alle Einträge über alle Konfigurationen anzeigen, bearbeiten, löschen, manuell hinzufügen
+  - **PIN** – aktuellen PIN anzeigen, neuen PIN setzen, auf Standard zurücksetzen
+  - **Daten** – alle Highscores löschen, komplette App-Daten zurücksetzen
+
+## Disc-Stile
+
+- **Flach** (Standard) – moderne, flache Gradient-Scheiben in bunten Farben
+- **Echt (3D)** – gedrechselte Holzscheiben mit dreistufigen Holzgradienten,
+  Inset-Highlights, stärkerer 3D-Schatten und leichter Perspektive
 
 ## Persistenz
 
@@ -54,8 +78,9 @@ Daten werden **ausschließlich lokal** im Browser gespeichert (`localStorage`):
 
 - `hanoi.theme` – aktuelles Theme (`light` / `dark`)
 - `hanoi.lastPlayerName` – zuletzt eingegebener Name
-- `hanoi.lastConfig` – letzte Spieleinstellung
+- `hanoi.lastConfig` – letzte Spieleinstellung (inkl. `discStyle`)
 - `hanoi.highscores.<discs>.<pegs>` – Highscore-Liste pro Kombination
+- `hanoi.adminPin` – aktueller Admin-PIN (Standard: `1234`)
 
 ## Projektstruktur
 
@@ -66,10 +91,12 @@ hanoi/
 │   └── favicon.svg           # Hanoi-Logo
 ├── src/
 │   ├── components/
+│   │   ├── AdminPanel.tsx    # PIN-geschützter Admin-Bereich
 │   │   ├── Board.tsx         # Spielfeld-Container
-│   │   ├── ConfigPanel.tsx   # Einstellungen (Name, Scheiben, Stapel)
-│   │   ├── Disc.tsx          # Einzelne Scheibe
-│   │   ├── HighscoreList.tsx # Bestenliste
+│   │   ├── ConfigPanel.tsx   # Einstellungen (Name, Scheiben, Stapel, Disc-Stil)
+│   │   ├── Disc.tsx          # Einzelne Scheibe (flat + 3D-Holz)
+│   │   ├── GameInfo.tsx      # Spielinfo-Modal (Regeln, Geschichte, Tipps)
+│   │   ├── HighscoreList.tsx # Bestenliste (mit Admin-Trigger)
 │   │   ├── Peg.tsx           # Stapel
 │   │   ├── ThemeToggle.tsx   # Light/Dark-Switch
 │   │   └── WinDialog.tsx     # Gewinn-Modal

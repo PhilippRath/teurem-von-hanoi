@@ -11,12 +11,15 @@ type HighscoreListProps = {
   pegCount: number;
   /** Ändert sich, wenn ein neuer Score gespeichert wurde (Trigger-Reload). */
   refreshKey: number;
+  /** Öffnet den PIN-geschützten Admin-Bereich. */
+  onOpenAdmin: () => void;
 };
 
 export function HighscoreList({
   discCount,
   pegCount,
   refreshKey,
+  onOpenAdmin,
 }: HighscoreListProps) {
   const [entries, setEntries] = useState<HighscoreEntry[]>([]);
 
@@ -64,6 +67,19 @@ export function HighscoreList({
             leeren
           </button>
         )}
+      </div>
+      <div className="-mt-2 mb-4">
+        <button
+          type="button"
+          onClick={onOpenAdmin}
+          aria-label="Admin-Bereich öffnen"
+          className="inline-flex items-center gap-1.5 text-xs
+                     text-[var(--color-fg-muted)] hover:text-[var(--color-fg-base)]
+                     underline underline-offset-2"
+        >
+          <span aria-hidden>🔐</span>
+          Admin-Bereich
+        </button>
       </div>
 
       {entries.length === 0 ? (
