@@ -41,6 +41,8 @@ type DiscProps = {
   isSelected?: boolean;
   isMovable?: boolean;
   style?: DiscStyle;
+  /** Fokus-Modus: Scheibe wird größer dargestellt. */
+  focused?: boolean;
 };
 
 function colorFor(size: DiscId, style: DiscStyle): string {
@@ -55,6 +57,7 @@ export const Disc = memo(function Disc({
   isSelected = false,
   isMovable = false,
   style = "flat",
+  focused = false,
 }: DiscProps) {
   const minWidthPct = 18;
   const maxWidthPct = 92;
@@ -97,16 +100,26 @@ export const Disc = memo(function Disc({
   const textShadow =
     "0 1px 2px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.6)";
 
+  // Höhe der Scheibe: im Fokus-Modus größer.
+  const heightClass = isReal
+    ? focused
+      ? "h-5 sm:h-6"
+      : "h-4 sm:h-5"
+    : focused
+      ? "h-8 sm:h-10"
+      : "h-6 sm:h-7";
+
+  // Text-Größe: im Fokus-Modus größer.
+  const textSizeClass = focused ? "text-xs sm:text-sm" : "text-[10px] sm:text-xs";
+
   return (
     <div
       className={[
-        isReal ? "" : "rounded-full",
-        isReal
-          ? "rounded-[50%/40%]"
-          : "rounded-full",
-        isReal ? "h-4 sm:h-5" : "h-6 sm:h-7",
+        isReal ? "rounded-[50%/40%]" : "rounded-full",
+        heightClass,
         `bg-gradient-to-b ${gradient}`,
-        "text-white text-[10px] sm:text-xs font-bold",
+        "text-white font-bold",
+        textSizeClass,
         "flex items-center justify-center",
         "select-none",
         "transition-all duration-200",
@@ -118,15 +131,6 @@ export const Disc = memo(function Disc({
       style={{
         width: `${widthPct}%`,
         ...shadowStyle,
-        // Bei Echt-Modus die Perspektive wieder ausgleichen, damit der Text
-        // nicht gestaucht wird.
-        ...(isReal
-          ? {
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }
-          : {}),
       }}
       aria-label={`Scheibe ${size}`}
     >

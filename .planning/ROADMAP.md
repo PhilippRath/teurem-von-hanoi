@@ -42,6 +42,26 @@ Da das Projekt überschaubar ist (Greenfield, einzelne Spiel-Logik, kein Backend
 
 **UI hint:** yes (frontend-only)
 
+### Phase 3: Fokus-Modus
+
+**Status:** ✓ Complete (2026-06-17)
+
+**Goal:** Spieler:in kann das Spielfeld vergrößert auf der vollen verfügbaren Seite anzeigen lassen, indem Einstellungen und Highscore ausgeblendet werden.
+
+**Requirements:** FOCS-01..06
+
+**Success Criteria:**
+1. Toggle-Button im Header (⛶) schaltet zwischen Normal- und Fokus-Modus um
+2. Taste F ist alternatives Tastenkürzel zum Umschalten
+3. Im Fokus-Modus sind Config-Panel und Highscore-Liste ausgeblendet
+4. Das Spielfeld füllt die volle verfügbare Höhe und Breite
+5. Scheiben und Stapel sind im Fokus-Modus sichtbar größer
+6. Kompakte Statuszeile (Scheiben, Stapel, Züge, Optimal) wird im Fokus-Modus angezeigt
+7. Fokus-Modus-Präferenz wird in localStorage persistiert
+8. TypeScript und Build sind weiterhin fehlerfrei
+
+**UI hint:** yes (frontend-only)
+
 ---
 *Roadmap defined: 2026-06-17*
-*Last updated: 2026-06-17 after Phase 2*
+*Last updated: 2026-06-17 after Phase 3*

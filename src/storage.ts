@@ -233,3 +233,23 @@ export function clearAllAppData(): void {
     /* noop */
   }
 }
+
+// ===== Fokus-Modus (UI-Präferenz) =====
+const FOCUS_KEY = "hanoi.focusMode";
+
+export function loadFocusMode(): boolean {
+  try {
+    return localStorage.getItem(FOCUS_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function saveFocusMode(on: boolean): void {
+  try {
+    if (on) localStorage.setItem(FOCUS_KEY, "1");
+    else localStorage.removeItem(FOCUS_KEY);
+  } catch {
+    /* noop */
+  }
+}

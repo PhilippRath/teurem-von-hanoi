@@ -9,6 +9,7 @@ Scheiben- und Stapelanzahl, lokaler Highscore-Liste und Dark/Light-Mode.
 - 🏆 **Highscore-Liste** – pro Scheiben-/Stapel-Kombination, Top 10, persistiert in `localStorage`
 - 🔐 **PIN-geschützter Admin-Bereich** – Highscores bearbeiten, hinzufügen, löschen; PIN ändern; App-Daten zurücksetzen (Standard-PIN: `1234`)
 - 🪵 **Echte 3D-Holzscheiben** – optionaler Disc-Stil mit Holzmaserung, Tiefe und Perspektive (zuschaltbar in den Einstellungen)
+- ⛶ **Fokus-Modus** – blendet Einstellungen und Highscore aus, damit das Spielfeld die volle Seite einnimmt. Toggle-Button im Header oder Taste **F**.
 - ℹ️ **Spielinfo-Bereich** – Regeln, Geschichte, Mathematik, Tipps
 - 🎨 **Modernes UI** – Farbverläufe, abgerundete Ecken, sanfte Übergänge
 - 🌗 **Dark & Light Mode** – automatische Erkennung des System-Themes + manueller Toggle
@@ -51,6 +52,7 @@ Anschließend <http://localhost:5173> öffnen.
 - **Auswahl aufheben** → klicke erneut auf den bereits ausgewählten Stapel.
 - **Theme wechseln** → Klick auf den Mond/Sonne-Button oben rechts.
 - **Spielinfo** → Klick auf den ℹ️-Button oben rechts.
+- **Fokus-Modus** → ⛶-Button oben rechts oder Taste **F**. Blendet die Sidebar aus, das Brett füllt die volle Seite mit größeren Scheiben und Stapeln.
 - **Admin-Bereich** → unter der Bestenliste auf "🔐 Admin-Bereich" klicken.
 - **Disc-Stil wechseln** → in den Einstellungen zwischen "Flach" und "Echt (3D)" wählen.
 
@@ -81,6 +83,7 @@ Daten werden **ausschließlich lokal** im Browser gespeichert (`localStorage`):
 - `hanoi.lastConfig` – letzte Spieleinstellung (inkl. `discStyle`)
 - `hanoi.highscores.<discs>.<pegs>` – Highscore-Liste pro Kombination
 - `hanoi.adminPin` – aktueller Admin-PIN (Standard: `1234`)
+- `hanoi.focusMode` – Fokus-Modus aktiv (`1`) oder aus (Schlüssel fehlt)
 
 ## Projektstruktur
 

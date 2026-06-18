@@ -60,6 +60,15 @@
 - [ ] **INFO-01**: Eigener Info-Bereich (Modal) mit Regeln, Geschichte, Mathematik, Tipps
 - [ ] **INFO-02**: Info-Bereich ist vom Header aus erreichbar
 
+### Fokus-Modus
+
+- [ ] **FOCS-01**: Spieler:in kann in einen Fokus-Modus wechseln, in dem Einstellungen und Highscore ausgeblendet sind
+- [ ] **FOCS-02**: Im Fokus-Modus nutzt das Spielfeld die volle verfügbare Seite und ist zentriert
+- [ ] **FOCS-03**: Scheiben und Stapel werden im Fokus-Modus vergrößert dargestellt
+- [ ] **FOCS-04**: Fokus-Modus ist per Header-Button und Tastenkürzel F umschaltbar
+- [ ] **FOCS-05**: Fokus-Modus-Präferenz wird in localStorage persistiert
+- [ ] **FOCS-06**: Im Fokus-Modus wird eine kompakte Statuszeile (Scheiben, Stapel, Züge, Optimal) angezeigt
+
 ## v2 Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
@@ -130,11 +139,17 @@ Deferred to future release. Tracked but not in current roadmap.
 | STYL-02 | Phase 2 | ✓ Complete |
 | INFO-01 | Phase 2 | ✓ Complete |
 | INFO-02 | Phase 2 | ✓ Complete |
+| FOCS-01 | Phase 3 | ✓ Complete |
+| FOCS-02 | Phase 3 | ✓ Complete |
+| FOCS-03 | Phase 3 | ✓ Complete |
+| FOCS-04 | Phase 3 | ✓ Complete |
+| FOCS-05 | Phase 3 | ✓ Complete |
+| FOCS-06 | Phase 3 | ✓ Complete |
 
 **Coverage:**
-- v1 requirements: 31 total
-- Mapped to phases: 31
-- Complete: 31
+- v1 requirements: 37 total
+- Mapped to phases: 37
+- Complete: 37
 - Unmapped: 0 ✓
 
 ---
